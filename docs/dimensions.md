@@ -255,9 +255,10 @@ own 22.00 plus **0.10** of print clearance (ADR-018, ADR-033) — with a **Ø25.
 which is both the switch gasket's seat and the recess the flange drops into, and a **PG7 or M12 cable gland**
 for the **5 V** entry (the buck
 now lives outside, so still two 0.75 mm² conductors, but at 5 V), a **Ø4.20 hole in the -X side wall** at
-mid-height (z = 65.00) and mid-depth (y = 29.35) — M5x0.8's tapping drill, because the vent takes a **screwed
-e-PTFE breather valve** rather than the stick-on patch it was designed around (ADR-026, ADR-033), with the
-Ø11.00 × 0.35 recess still in its mouth — and M4
+**z = 82.00** (above the M3 carrier's gusset, which tops out at 73.50; ADR-036) and mid-depth (**y = 29.35**),
+with a **Ø16 flat seat** of clear inner wall round it for the nut — M5x0.8's tapping drill, because the vent
+takes a **screwed e-PTFE breather valve** rather than the stick-on patch it was designed around (ADR-026,
+ADR-033), with the Ø11.00 × 0.35 recess still in its mouth — and M4
 wall/pole mounting holes — **two**, on the case's centre line a quarter up and a quarter down its height
 (z = 32.50 and 97.50): a **Ø8.00 × 1.50** pocket in the plate's inner face for the head, then a **Ø4.50**
 hole on through, which leaves **1.90 mm** of plate (rule 3). Both are cut; ADR-021. These two ARE the
@@ -293,14 +294,17 @@ to bridge (2026-09-28, the second amendment that day: a flat cap there *is* a br
 cannot change that — the tent's beginning sits 4.42 mm above its axis and the plate is the back plate's own
 face), and a pad under the locknut that leaves **7.65 mm**
 of material to
-thread into (ADR-025). The **vent** is decided too, and cut: on the **-X side**, mid-height, a Ø4.20 hole —
-4.00 until 2026-10-24, when the stick-on patch it was designed for was replaced by a **screwed M5x0.8
+thread into (ADR-025). The **vent** is decided too, and cut: on the **-X side**, at **z = 82.00** (ADR-036,
+raised from the mid-height 65.00, which had come to sit in the M3 carrier's gusset at z 66.50..73.50), a Ø4.20
+hole — 4.00 until 2026-10-24, when the stick-on patch it was designed for was replaced by a **screwed M5x0.8
 e-PTFE breather valve** and the hole became that thread's tapping drill (ADR-033) —
 whose mouth carries a **Ø11.00 × 0.35 recess**, cut for the membrane patch to drop into, so the adhesive lands
 on a floor and the patch finishes flush with the wall, and left in place for the valve's own O-ring or head
-until the part is calipered. The side is the one face with nothing else on it,
-and the middle is where the capsule's straight band makes the wall a flat plane and the hole square to it
-(ADR-026). The hole needs no teardrop: its axis lies in the bed plane, so it prints as a horizontal tunnel
+until the part is calipered. The side is the one face with nothing else on it, and z = 82.00 is still where the
+capsule's straight band makes the wall a flat plane, outer and inner (x = -33.40 and -30.00), and the hole
+square to it (ADR-026); it clears the gusset and leaves a **Ø16 flat seat** of clear inner wall for the nut's
+bearing face, whose lower edge lands **0.50** above the gusset's top at 73.50. The hole needs no teardrop:
+its axis lies in the bed plane, so it prints as a horizontal tunnel
 with a 4.2 mm bridge for a ceiling, and the recess is a counterbore in a vertical wall, which adds no
 overhang. The wall under the recess's floor is **3.05** — which is 3.8 turns of M5x0.8, the number that matters
 to whether the valve holds.

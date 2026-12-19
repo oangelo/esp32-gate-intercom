@@ -55,6 +55,7 @@
 //   openscad -D 'part="probe_gland"'  ...                                     # must be EMPTY
 //   openscad -D 'part="probe_m4"'     ...                                     # must be EMPTY
 //   openscad -D 'part="probe_vent"'   ...                                     # must be EMPTY
+//   openscad -D 'part="probe_vent_nut"' ...                                   # must be EMPTY
 //   openscad -D 'part="fitcheck_gasket"' ...                                   # must be EMPTY
 //   openscad -D 'part="gasket"'       -o build/gasket.stl ...                 # the ring on its own, to print in TPU
 //
@@ -1014,27 +1015,33 @@ gland_nut_z   = z_top + cav_x - gland_nut_cut;   // 92.15: the seat's plane
 // hydrophobic membranes whose job is to let sound through, and they are small (19 mm2 of open area
 // between them). This is the pressure path, and hanging that duty on the acoustic membranes would spend
 // the microphones' own ports on it.
-// WHERE (2026-09-26, the user's call: the middle of the side). Three reasons, and none of them is looks.
-// (1) A side and not the back: the back plate beds flat on the post (ADR-021). (2) Mid-height, and this
-// is the geometric reason for it: the capsule is straight from z_btm (33.40) to z_top (63.40), so 48.40
-// is the one place where the case's outer surface is a FLAT PLANE at +-33.40 and the hole is square to
-// it for its whole length -- a uniform 3.40 mm tunnel, perpendicular at both faces. Out in the ends the
-// surface curves away and the wall deepens (3.84 at z = 78, where this hole first went), so the middle
-// of the band is the best-behaved cut in the case. It is also, by coincidence or not, the case's own
-// mid-height, and the middle of the depth, so it reads as deliberate rather than as a scuff.
-// (3) On the -X side: the only other opening on the upper half is the gland, which is on the TOP and
-// centred, so the two are as far apart as the case allows and neither shadows the other. The microphone
-// ports are 40 mm below it, on the bottom -- as far from this hole as the case gets. The microphones
-// once shared the speaker's field and that was direct coupling, so nothing gets added near them.
+// WHERE (revised 2026-12-19, ADR-036; originally ADR-026: the middle of the side). Four reasons, none
+// of them looks. (1) A side and not the back: the back plate beds flat on the post (ADR-021). (2) The
+// wall AROUND the hole has to be flat on the INSIDE too: the screwed breather (ADR-033) clamps on a
+// nut that bears on the inner face, and a planed wall or a gusset will not seat it (ADR-036).
+// (3) On the -X side, where the capsule's straight band runs from z_btm (33.40) to z_top (case_h -
+// r_end = 96.60): there both faces are flat planes (x = -33.40 outside, -30.00 inside, a uniform
+// 3.40 of wall) and the hole is square to them for its whole length. Out in the ends the surface
+// curves away and the wall deepens. (4) In that band, z = 82.00 clears the M3 carrier's gusset
+// (ADR-031), which grows off this same wall from z = 66.50 to 73.50 (m3b[1] = 70.00 +- m3c_z_h =
+// 3.50) over y = 8.00 to 34.68: the flat seat around the hole is a O16 circle (r = 8.00), whose
+// lower edge lands 0.50 above the gusset's top at 73.50. The band's upper tangent at 96.60 leaves
+// 9.10 above the O11.00 recess mouth (z = 87.50), so the recess stays on the flat as well.
+// The middle of the side (case_h / 2 = 65.00) that ADR-026 chose is inside the gusset now that the
+// case grew to 130.00 and the button, the joint screws and their carriers rose with it (ADR-034):
+// measured there, the M5 nut bit 48.7 mm3 into the gusset and part of the hole's inner mouth opened
+// on the gusset's ramp (x = -26.05), not on the wall.
+// The gland is on the TOP and centred, the microphone ports are on the bottom and the button is on
+// the front: the -X side is still the one face with nothing else on it.
 // The hole is also well behaved in the print: its axis runs along the case's X, which is IN the bed
 // plane, so it comes out as a horizontal tunnel whose ceiling is a 4.2 mm bridge -- under rule 4's 10 --
 // and, being horizontal through a vertical wall, water cannot run into it: it would have to climb.
 vent_side   = -1;       // -1: the case's -X wall. 1 would mirror it, for nothing
-vent_z      = case_h / 2;   // = 51.40 at lift 6.00, and 48.40 before: the middle of the side, which is
-                        // both the middle of the capsule's straight band (z_btm to z_top) and of the case's
-                        // height -- the two come to the same number because the band is 30.00 un-stretched.
-                        // The stretch moves it up by lift/2, which is what keeps it in the middle
-vent_y      = case_d / 2;   // 29.35: the middle of the depth, so the patch sits centred on the panel
+vent_z      = m3b[1] + m3c_z_h + 8.50;   // 82.00: 8.50 = the O16 flat seat's radius (8.00) plus 0.50
+                        // of clearance over the carrier's gusset top (m3b[1] + m3c_z_h = 73.50). It
+                        // rides with the button/carrier if those knobs move. In the flat band
+                        // (33.40..96.60): the recess's upper edge is 87.50, 9.10 under the tangent
+vent_y      = case_d / 2;   // 29.35: the middle of the depth, so the valve sits centred on the panel
 vent_d      = 4.20;     // the hole itself. Rule 6's membranes are stuck over it, not seated in it.
                         // Was 4.00 until 2026-10-24, the user's call (the breather's own body wants the
                         // bigger bore); the bridge over it grows 0.20, still a third of rule 4's 10
@@ -1393,6 +1400,36 @@ module vent_marker() {
     // shows is where the patch lands.
     translate([vent_side * (vent_face_x - vent_recess_t), vent_y, vent_z])
         rotate([0, 90 * vent_side, 0]) cylinder(d = vent_mem_d, h = vent_mem_t);
+}
+
+// The bought M5x0.8 breather's nut and its flat seat, PROVISIONAL (ADR-036): the valve is not
+// calipered yet, so this is the standard hex nut's envelope -- s = 8.00 across flats, e = 8.00 /
+// cos(30) = 9.238 across corners, m = 4.70 tall (ISO 4032 M5; DIN 934 is 4.00, and the nut the
+// valve ships with could differ). Its bearing face sits against the inner wall (x = vent_side *
+// cav_x = -30.00) and it grows inward. Reference only: used by `probe_vent_nut`, never printed.
+vent_nut_af  = 8.00;    // across flats, standard M5
+vent_nut_h   = 4.70;    // height (provisional)
+vent_nut_d   = vent_nut_af / cos(30);   // 9.238: the circumscribed circle, and $fn = 6's diameter
+vent_seat_r  = 8.00;    // the O16 flat seat the check asks for round the hole -- room for the nut
+                        // and a washer/flange up to O16; its lower edge lands 0.50 over the gusset
+vent_seat_t  = 0.60;    // how far the test disc reaches into the cavity from the inner face
+
+module vent_nut() {
+    translate([vent_side * cav_x, vent_y, vent_z]) rotate([0, -90 * vent_side, 0])
+        cylinder(d = vent_nut_d, h = vent_nut_h, $fn = 6);
+}
+
+module vent_seat_disc() {
+    translate([vent_side * cav_x, vent_y, vent_z]) rotate([0, -90 * vent_side, 0])
+        cylinder(r = vent_seat_r, h = vent_seat_t, $fn = 64);
+}
+
+module vent_nut_probe() {
+    // The two solids the nut and a flat seat would occupy, together in one probe: if either meets
+    // the printed part (carrier, cradles, wall) the intersection is non-empty. This is the check
+    // ADR-036 added after the vent at z = 65.00 was found biting the M3 carrier's gusset.
+    vent_nut();
+    vent_seat_disc();
 }
 
 // --------------------------------------------------------------- the gland (base, top), CUT
@@ -1870,6 +1907,12 @@ if (part == "base") {
     // Against the BASE. Empty means the vent is a hole through the side wall and not a pocket in it:
     // the rod is 1 mm narrower than the O4.20 and spans the wall from inside the cavity to outside.
     intersection() { base(); vent_probe(); }
+} else if (part == "probe_vent_nut") {
+    // Against the BASE, the LID and the UNIT (ADR-036). Empty means the M5 breather's nut and a O16
+    // flat seat round the hole land on clear, flat inner wall -- above the M3 carrier's gusset
+    // (which tops out at 73.50) and clear of everything else. The nut's dimensions are the standard
+    // M5 envelope, provisional until the bought valve is calipered.
+    intersection() { union() { base(); lid(); ghost_unit(); } vent_nut_probe(); }
 } else if (part == "probe_carrier") {
     // Against the BASE, and the one probe in the file that is a DIFFERENCE and not an intersection: it
     // asks that the carriers' material IS there (the insert's seat inside the boss's wall, and the

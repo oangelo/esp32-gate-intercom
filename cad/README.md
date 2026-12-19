@@ -101,9 +101,11 @@ counterbores over the screw heads (`part="cap"`, `make cap`, Ø5.50, printed fla
 Still to come: nothing. The feature list is complete as of 2026-09-26. The joint's gasket
 is drawn as its own part — `part="gasket"` or `make gasket`: 1.70 mm wide, 1.00 mm of TPU 95A printed soft
 and squeezed to 0.70, flat on the shoulder the lap leaves, proved by `fitcheck_gasket` (ADR-024's "The ring
-itself"). The vent is a Ø4.20 hole in the middle of the -X side — mid-height, where the capsule's straight
+itself"). The vent is a Ø4.20 hole in the -X side at **z = 82.00** (ADR-036: above the M3 carrier's gusset,
+which tops out at 73.50, so its nut and a Ø16 flat seat land on clear inner wall), where the capsule's straight
 band makes the wall a flat plane and the hole square to it, so the 3.40 mm of wall is crossed cleanly — a
-horizontal tunnel with a 4.2 mm bridge for a ceiling, proved by `probe_vent`. It was Ø4.00 with a breathable
+horizontal tunnel with a 4.2 mm bridge for a ceiling, proved by `probe_vent`, and the nut's clearance by
+`probe_vent_nut`. It was Ø4.00 with a breathable
 membrane **stuck over it** (ADR-026); since ADR-033 it takes a **screwed M5x0.8 e-PTFE breather valve** off the
 shelf, and 4.20 is that thread's tapping drill, so the hole is the pilot the valve forms its thread in over
 3.05 mm of wall (3.8 turns — the number still to be checked against the part). The mouth still carries the

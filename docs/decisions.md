@@ -1348,3 +1348,49 @@ and whether a crowned top ever stands on the crown it was cut from.
 wants it to need a thumb). And the cap is held by friction alone: there is no slot and no pin hole, so opening
 the case again means drilling it out -- a Ø1.2 blind hole in the middle is the alternative if he would rather
 have a pin, at the cost of a visible dot.
+
+## ADR-036: the vent moves above the M3 carrier (z = 82.00), so the breather's nut lands on flat wall
+
+**Decision (2026-12-19, his ask):** the vent goes **up** the -X side, from z = 65.00 to **z = 82.00**, y =
+29.35 and the Ø4.20 hole and Ø11.00 × 0.35 recess unchanged. `vent_z` stops being `case_h / 2` and becomes
+`m3b[1] + m3c_z_h + 8.50` (= 70.00 + 3.50 + 8.50 = **82.00**), so it rides with the button/carrier knobs.
+
+**Why (his report, confirmed by boolean):** *"ele tá pegando na estrutura que segura o parafuso da tampa ...
+a porca não vai entrar pois vai esbarrar, a parede em volta por dentro precisa ser plana."* The ADR-031 carrier
+gusset grows off this same -X wall from z = 66.50 to 73.50 (m3b[1] = 70.00 ± m3c_z_h = 3.50) over y = 8.00 to
+34.68. ADR-026 chose "mid-height", and after ADR-034 stretched the case to 130.00 that became
+`case_h / 2 = 65.00` -- the M5 nut spans z 60.38 to 69.62 and bites the gusset.
+
+**Measured at the old position (z = 65.00, y = 29.35; standard M5 hex nut AF 8.00, h 4.00, and a Ø11 × 0.60
+seat disc against the inner face):**
+- nut ∩ base = **48.71 mm³** (of the nut's 221.7 mm³, 22%); seat disc ∩ base = **17.35 mm³** of 57.0 (30%);
+- the hole's top sliver (z 66.50..67.10 of the Ø4.20) cut through the gusset, whose ramp face there is at
+  x = -26.05 -- the inner mouth was part wall, part gusset ramp, not flat wall;
+- moving the cut up returns **3.10 mm³** to the base (82 620.51 → 82 623.61 mm³): the gusset material the old
+  hole used to eat.
+
+**Why up and not down:** below the gusset the wall is crossed by the front cradle band (y ≤ 25.55, its arc
+reaching z ≈ 56.6 at the wall) and the unit (top edge 68.15), so going down would also need a y shift and the
+nut's inner face would sit within 1 mm of the unit at the lower positions. Up, the capsule's straight band is
+flat on both faces (x = -33.40 outside and -30.00 inside, uniform 3.40) all the way to z_top = 96.60.
+
+**New position (z = 82.00, y = 29.35, -X side):**
+- nut circumradius 4.62 clears the gusset top at 73.50 from z ≥ 78.12; at 82.00 its lower edge is **3.88**
+  above the gusset;
+- the **Ø16 flat seat** asked for round the hole (r = 8.00, the test disc) has its lower edge at 74.00,
+  **0.50** above the gusset's top;
+- the Ø11.00 recess mouth spans z 76.50..87.50, inside the outer flat band (33.40..96.60) with **9.10** to
+  spare under the top tangent; recess depth stays 0.35 and wall under it **3.05**;
+- measured on the exported base: recess ring Ø11.00 centred y = 29.350, z = 81.998 (vertices at x = -33.383
+  and its floor at -33.050, 0.333 deep with faceting; nominal 0.35), and the bore at x = -31.70 crosses
+  y = 27.257 / 31.443 → **Ø4.186**; wall under the recess measures **3.050** (-33.050 → -30.000) at the ring.
+
+**Checks:** `probe_vent` still empty; new **`probe_vent_nut`** (the standard M5 hex nut envelope -- AF 8.00,
+e 9.238, h 4.70, ISO 4032; DIN 934 is 4.00 -- plus the Ø16 × 0.60 seat disc, against base, lid and unit) is
+empty; `make check` clean; `make fit` **15 of 15** empty. `make stl` re-exported all four parts.
+
+**Still provisional, his calipers on the bought valve (as ADR-033 already said):** the nut/washer/flange
+dimensions are the standard M5 envelope, not the AliExpress valve's own. z = 82.00 leaves a Ø16 free seat
+(r = 8.00), so a nut plus washer up to that diameter fits; if the part's nut is bigger, `vent_seat_r` and the
+0.50 margin in `vent_z` are the two numbers to change. The 3.05 mm / 3.8 turns of thread engagement is
+unchanged by the move.
